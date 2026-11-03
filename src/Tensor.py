@@ -10,6 +10,7 @@ def _unbroadcast(grad, shape):
   return grad
 
 class Tensor:
+    __array_ufunc__ = None
     def __init__(self,data, _children=(), _op='',label=''):
         self.data = np.asarray(data, dtype=np.float64)
         self.grads= np.zeros_like(self.data) # zeros in shape of data
@@ -101,6 +102,8 @@ class Tensor:
         return other + (-self)
     def __rtruediv__(self,other): # other / self
         return other * self**-1
+    def __rmatmul__(self,other):
+        return Tensor(other) @ self
 
     def backward(self):
         topo = []
