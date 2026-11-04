@@ -70,9 +70,8 @@ class Tensor:
         other = other if isinstance(other, Tensor) else Tensor(other)
         out = Tensor(self.data ** other.data, (self, other), '**')
         def _backward():
-            self.grads += _unbroadcast(
-                (other.data * self.data ** (other.data - 1)
-            * out.grads), self.grads.shape)
+            base_grad = np.where(other.data == 0, 0.0, other.data * self.data ** (other.data - 1))
+            self.grads += _unbroadcast(base_grad * out.grads, self.grads.shape)
             # restricted to positive bases
             if np.all(self.data > 0):
                 exponent_grad = out.data * np.log(self.data) * out.grads

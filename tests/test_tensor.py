@@ -400,7 +400,6 @@ def test_pow_exponent_grads_with_mixed_sign_bases():
     (a ** n).backward()
     assert n.grads[0] == pytest.approx(4.0 * np.log(2.0))
 
-@pytest.mark.xfail(strict=True, reason="x ** 0 at x == 0 computes 0 * 0 ** -1, which is nan")
 @pytest.mark.filterwarnings("ignore::RuntimeWarning")
 def test_pow_zero_exponent_grads_at_zero_base():
     a = Tensor([0.0, 2.0])
@@ -411,11 +410,9 @@ def test_pow_zero_exponent_grads_at_zero_base():
 def test_matmul_1d_input_grads():
     check_grads(lambda x, w: x @ w, [[1.0, -2.0, 3.0], np.arange(6.0).reshape(3, 2)])
 
-@pytest.mark.xfail(strict=True, reason="no __array_ufunc__ = None, so NumPy handles ndarray * Tensor itself")
 def test_ndarray_on_left_returns_tensor():
     assert isinstance(np.array(A) * Tensor(A), Tensor)
 
-@pytest.mark.xfail(strict=True, reason="no __rmatmul__, so ndarray @ Tensor never reaches Tensor")
 def test_ndarray_on_left_of_matmul():
     assert isinstance(np.ones((2, 2)) @ Tensor(A), Tensor)
 
