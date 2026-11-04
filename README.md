@@ -11,11 +11,7 @@ A "deep learning library from scratch" pet project.
 
 ### Todo: Bugs for Later
 1. The ** exponent gradient is all-or-nothing when any base is ≤ 0.
-2. x ** 0 at x == 0 gives a nan gradient.
-3. matmul backward breaks with a 1-D operand.
-4. ndarray * Tensor returns a NumPy array instead of a Tensor.
-5. ndarray @ Tensor raises an error, because there's no __rmatmul__.
-6. A Tensor shares memory with the array it was created from.
+2. A Tensor shares memory with the array it was created from.
 
 ### Autograd engine
 
